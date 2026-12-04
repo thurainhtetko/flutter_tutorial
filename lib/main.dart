@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tutorial/views/wigete_tree.dart';
 
 void main() {
   runApp(const MyApp());
@@ -6,10 +7,16 @@ void main() {
 
 //statefull
 //stateless
-//setstate 
+//setstate
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -20,43 +27,7 @@ class MyApp extends StatelessWidget {
           brightness: Brightness.dark,
         ),
       ),
-      home: MyHomePage(),
+      home: WigeteTree(),
     );
-  }
-}
-
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key});
-
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
-  int currentIndex = 0;
-  @override
-  Widget build(BuildContext context) {
-    return  Scaffold(
-        appBar: AppBar(title: Text('Flutter'), centerTitle: true),
-        drawer: Drawer(
-          child: DrawerHeader(
-            child: Text("Drawer"),
-          ),
-        ),
-        body: currentIndex == 0 ? Center(child: Text('1'),) : Center(child: Text('2'),),
-        floatingActionButton: FloatingActionButton(onPressed: () {}, child: Icon(Icons.add),),
-        bottomNavigationBar: NavigationBar(
-          destinations: [
-            NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
-            NavigationDestination(icon: Icon(Icons.person), label: 'Profile'),
-          ],
-          onDestinationSelected: (value) {
-            setState(() {
-            currentIndex = value;
-            });
-          },
-          selectedIndex: currentIndex,
-        ),
-      );
   }
 }
