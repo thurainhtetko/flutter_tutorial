@@ -26,6 +26,11 @@ class _MyAppState extends State<MyApp> {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
           theme: ThemeData(
+            pageTransitionsTheme: const PageTransitionsTheme(
+              builders: {
+                TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
+              },
+            ),
             colorScheme: ColorScheme.fromSeed(
               seedColor: Colors.teal,
               brightness: isDarkMode ? Brightness.dark : Brightness.light,
@@ -33,7 +38,7 @@ class _MyAppState extends State<MyApp> {
           ),
           home: WigeteTree(),
         );
-      }
+      },
     );
   }
 }
