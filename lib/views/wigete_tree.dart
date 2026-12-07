@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:tutorial/data/notifier.dart';
 import 'package:tutorial/views/pages/home_page.dart';
 import 'package:tutorial/views/pages/profile_page.dart';
+import 'package:tutorial/views/pages/settings_page.dart';
 
 import 'widgets/navbar_widget.dart';
 
@@ -26,6 +27,19 @@ class WigeteTree extends StatelessWidget {
                 return Icon(isDarkMode ? Icons.light_mode : Icons.dark_mode);
               },
             ),
+          ),
+          IconButton(
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) {
+                    return SettingsPage();
+                  },
+                ),
+              );
+            },
+            icon: Icon(Icons.settings),
           ),
         ],
       ),
