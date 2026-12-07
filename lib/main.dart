@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:tutorial/data/notifier.dart';
+import 'package:tutorial/views/pages/welcome_page.dart';
 import 'package:tutorial/views/wigete_tree.dart';
 
 void main() {
@@ -32,11 +33,12 @@ class _MyAppState extends State<MyApp> {
               },
             ),
             colorScheme: ColorScheme.fromSeed(
-              seedColor: Colors.teal,
+              seedColor: Colors.blue,
               brightness: isDarkMode ? Brightness.dark : Brightness.light,
             ),
           ),
-          home: WigeteTree(),
+          // home: WigeteTree(),
+          home: WelcomePage(),
         );
       },
     );

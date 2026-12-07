@@ -15,7 +15,7 @@ class WigeteTree extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Center(child: Text('Flutter Map')),
+        title: Text('Flutter Map'),
         actions: [
           IconButton(
             onPressed: () {
