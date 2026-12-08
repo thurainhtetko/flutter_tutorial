@@ -45,6 +45,7 @@ class _SettingPageState extends State<SettingsPage> {
                 },
                 child: Text("Open Snackbar"),
               ),
+              Divider(),
               ElevatedButton(
                 onPressed: () {
                   showDialog(
