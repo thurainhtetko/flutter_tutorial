@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:tutorial/data/notifier.dart';
 import 'package:tutorial/views/pages/welcome_page.dart';
-import 'package:tutorial/views/wigete_tree.dart';
 
 void main() {
   runApp(const MyApp());
