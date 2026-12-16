@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:tutorial/data/constant.dart';
 import 'package:tutorial/data/notifier.dart';
 import 'package:tutorial/views/pages/home_page.dart';
 import 'package:tutorial/views/pages/profile_page.dart';
@@ -18,8 +20,11 @@ class WigeteTree extends StatelessWidget {
         title: Text('Flutter Map'),
         actions: [
           IconButton(
-            onPressed: () {
+            onPressed: () async {
               isDarkModeNotifier.value = !isDarkModeNotifier.value;
+              final SharedPreferences prefs =
+                  await SharedPreferences.getInstance();
+              await prefs.setBool(KConstant.themeData, true);
             },
             icon: ValueListenableBuilder(
               valueListenable: isDarkModeNotifier,

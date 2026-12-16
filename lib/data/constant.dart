@@ -1,6 +1,8 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
+
+class KConstant {
+  static const String themeData = 'themeData';
+}
 
 class KTextStyle {
   static const TextStyle titleText = TextStyle(

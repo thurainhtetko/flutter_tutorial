@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:tutorial/views/widgets/hero_widget.dart';
+import 'package:lottie/lottie.dart';
 import 'package:tutorial/views/wigete_tree.dart';
 
 class LoginPage extends StatefulWidget {
-  const LoginPage({super.key});
+  const LoginPage({super.key, required this.title});
 
+  final String title;
   @override
   State<LoginPage> createState() => _LoginPageState();
 }
@@ -26,50 +27,54 @@ class _LoginPageState extends State<LoginPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(),
-      body: Padding(
-        padding: const EdgeInsets.all(20.0),
+      body: Center(
         child: SingleChildScrollView(
-          child: Column(
-            children: [
-              // SizedBox(height: 20),
-              HeroWidget(title: "Login"),
-              SizedBox(height: 20),
-              TextField(
-                controller: controllerEmail,
-                decoration: InputDecoration(
-                  hintText: "Email",
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(16),
+          child: Padding(
+            padding: const EdgeInsets.all(20.0),
+            child: Column(
+              children: [
+                // SizedBox(height: 20),
+                // HeroWidget(title: widget.title),
+                Lottie.asset('assets/lotties/2.json'),
+                SizedBox(height: 20),
+                TextField(
+                  controller: controllerEmail,
+                  decoration: InputDecoration(
+                    hintText: "Email",
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
                   ),
+                  onEditingComplete: () {
+                    setState(() {});
+                  },
                 ),
-                onEditingComplete: () {
-                  setState(() {});
-                },
-              ),
-              SizedBox(height: 10),
-              TextField(
-                controller: controllerPassword,
-                decoration: InputDecoration(
-                  hintText: "Password",
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(16),
+                SizedBox(height: 10),
+                TextField(
+                  controller: controllerPassword,
+                  decoration: InputDecoration(
+                    hintText: "Password",
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
                   ),
+                  onEditingComplete: () {
+                    setState(() {});
+                  },
                 ),
-                onEditingComplete: () {
-                  setState(() {});
-                },
-              ),
-              SizedBox(height: 20),
-              ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  minimumSize: Size(double.infinity, 40),
+                SizedBox(height: 20),
+                FilledButton(
+                  style: ElevatedButton.styleFrom(
+                    minimumSize: Size(double.infinity, 40),
+                  ),
+                  onPressed: () {
+                    onLoginPressed();
+                  },
+                  child: Text(widget.title),
                 ),
-                onPressed: () {
-                  onLoginPressed();
-                },
-                child: Text("Login"),
-              ),
-            ],
+                SizedBox(height: 50),
+              ],
+            ),
           ),
         ),
       ),
@@ -79,13 +84,14 @@ class _LoginPageState extends State<LoginPage> {
   void onLoginPressed() {
     if (controllerEmail.text == confirmEmail &&
         confirmPassword == controllerPassword.text) {
-      Navigator.pushReplacement(
+      Navigator.pushAndRemoveUntil(
         context,
         MaterialPageRoute(
           builder: (context) {
             return WigeteTree();
           },
         ),
+        (route) => false,
       );
     }
   }

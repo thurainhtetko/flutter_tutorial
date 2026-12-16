@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 import 'package:tutorial/views/pages/login_page.dart';
-import 'package:tutorial/views/widgets/hero_widget.dart';
-import 'package:tutorial/views/wigete_tree.dart';
+import 'package:tutorial/views/pages/onbording_page.dart';
 
 class WelcomePage extends StatelessWidget {
   const WelcomePage({super.key});
@@ -18,7 +17,10 @@ class WelcomePage extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               // HeroWidget(),
-              Lottie.asset('assets/lotties/1.json'),
+              SizedBox(
+                child: Lottie.asset('assets/lotties/1.json'),
+                height: 300,
+              ),
               FittedBox(
                 child: Text(
                   'Flutter Map',
@@ -39,7 +41,7 @@ class WelcomePage extends StatelessWidget {
                     context,
                     MaterialPageRoute(
                       builder: (context) {
-                        return LoginPage();
+                        return OnbordingPage(title: 'Register');
                       },
                     ),
                   );
@@ -51,11 +53,11 @@ class WelcomePage extends StatelessWidget {
                   minimumSize: Size(double.infinity, 40),
                 ),
                 onPressed: () {
-                  Navigator.pushReplacement(
+                  Navigator.push(
                     context,
                     MaterialPageRoute(
                       builder: (context) {
-                        return WigeteTree();
+                        return LoginPage(title: 'Login');
                       },
                     ),
                   );
